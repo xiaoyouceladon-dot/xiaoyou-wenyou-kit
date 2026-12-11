@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 小釉文游骨架 · 作者：小釉 · 署名，不可商用 · 作品指纹：XYK-20261211-9bbc8376 -->
+<meta name="author" content="小釉">
+<meta name="generator" content="小釉文游骨架 XYK-20261211-9bbc8376">
+<meta charset="UTF-8">
+<!-- 竖版手机：宽度跟着屏幕走，不许双指缩放，免得点按钮时页面忽大忽小 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>小釉文游骨架</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 整个游戏都画在这一个框里，内容由 engine.js 填 -->
+<div id="app"></div>
+
+<!-- 加载顺序有讲究：
+     1. ai.js      负责连 AI，不依赖别的文件
+     2. engine.js  游戏本体：地图、对话、时辰、存档
+     3. themes/    各个主题，每个文件调用一次 XiaoyouKit.registerTheme() 把自己登记进来
+     想加新主题：照着 themes/ 里任何一个文件复制一份，改内容，再在下面加一行 <script> 就行 -->
+<script src="ai.js"></script>
+<script src="engine.js"></script>
+<script src="themes/zhumu.js"></script>
+<script src="themes/yule.js"></script>
+<script src="themes/xiuxian.js"></script>
+<!-- 自定义故事放最后：玩家在游戏里自己写的那个 -->
+<script src="custom.js"></script>
+<script>XiaoyouKit.boot();</script>
+</body>
+</html>
